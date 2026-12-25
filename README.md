@@ -1,10 +1,17 @@
 # The Lazaros–Eudora Method (LEM)
 
-**Author:** Lazaros Varvatis · **Status:** research program and synthetic
-pipeline checks; LEM-II-Light pilot completed with a narrow null result.
-The name “Eudora” refers to AI collaboration; it does not name a second
-scientific author. AI tools assisted with drafting, code, and review;
-Lazaros Varvatis is responsible for the claims and released materials.
+**Research status: Paused — December 2026.** December 2027 is a date for a review,
+not an automatic restart.
+
+**Author:** Lazaros Varvatis, sole human author. He conceived and directs the project
+and bears the scientific responsibility for the claims and released materials. The name
+“Eudora” refers to AI collaboration; it does not name a second scientific author. Four
+AI systems (Eudora, Claude, Gemini and Codex) assisted with drafting, code, experiments
+and review. None of them is an author or co-author. Their roles are listed in
+[section 16 of the report](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md#16-author-ai-contributions-and-conflicts-of-interest).
+
+**Start here:** [Experimental Research Report 2026](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md)
+· [Evidence Matrix 2026](research/LEM_EVIDENCE_MATRIX_2026.md)
 
 > **Read this correction first:** [LEM I archival erratum](paper/ARCHIVE_ERRATUM.md).
 > The existing Zenodo [v2.1.0 archival edition](https://doi.org/10.5281/zenodo.21268033)
@@ -13,6 +20,46 @@ Lazaros Varvatis is responsible for the claims and released materials.
 > ([current PDF](https://zenodo.org/records/22973258/files/LEM-I-v2.2.0-corrected.pdf?download=1)).
 > Its [source commit](https://github.com/LAKITALKS/LEM/commit/854849765c8ee01356e3ea520de5fe9ed2169eb2)
 > and deposited correction note document the publication build.
+
+## Results in brief
+
+The hypothesis as a whole is neither confirmed nor refuted. In the setups tested
+in 2026:
+
+- **Readable while the text is there.** The life situation a synthetic conversation
+  was about could be read from a model's activations at a neutral sentence, as long
+  as the conversation was still in the context.
+- **No separable character signal at the planned point.** The weak trace of a character
+  played by a language model could not be separated from context length. This does not
+  show that length explains all of it.
+- **An open positive observation.** In an exploratory analysis of 42 conversations
+  that had already been evaluated, activations averaged over many rounds improved a text
+  comparison (AUC 0.762 against 0.676). The order of the rounds did not help. Writing
+  habits may explain the gain, and it has not been tested with new conversations.
+- **No demonstrated gain over text.** Activation, time and topology features did not
+  demonstrably improve a text classifier in LEM-II-Light.
+- **The core is untested.** Return after a perturbation was never measured, and no
+  experiment recorded model activations for real people.
+- **One narrow reading is excluded.** Information from an earlier conversation cannot
+  survive a complete reset of a frozen model. Similar new input may still recreate
+  similar states.
+- **The original question stays open.** Whether exceptional, long, creative and
+  intellectually demanding exchanges between a real person and a model produce a
+  distinctive, recurring structure has not been tested sufficiently
+  ([section 13.1 of the report](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md#131-the-question-that-motivated-lem)).
+- **Main yield:** eleven documented measurement and interpretation pitfalls. Some can
+  imitate a personal signature or a return, others can hide a real effect.
+
+## Which document has which status
+
+| Document | Status |
+|---|---|
+| [LEM I v2.2.0](https://doi.org/10.5281/zenodo.22973258) on Zenodo | **Published paper**, current edition; self-published, not peer reviewed. Cite this one for LEM I. |
+| [LEM I v2.1.0](https://doi.org/10.5281/zenodo.21268033) on Zenodo | Historical edition with known errors. |
+| [v2.3.0](paper/lem_paper_correction_draft.pdf) in `paper/` | **Unpublished working draft.** Adds the Toy V2 robustness check. |
+| [Experimental Research Report 2026](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md) and [Evidence Matrix 2026](research/LEM_EVIDENCE_MATRIX_2026.md) | **Later research notes** on all experiments. Not peer reviewed, no DOI. |
+| [LEM-II-Light research note](research/LEM_II_LIGHT_RESEARCH_NOTE.md) | Research note on one study (September 2026); protocol and aggregate evidence in [Draft PR #2](https://github.com/LAKITALKS/LEM/pull/2). The follow-up it announces was carried out in a changed form; see the report. |
+| [v1.0 framework](LEM_v1.0_Topological_Framework.md) and versions 0.1 to 0.3 | Historical hypotheses. The original wording of each version is linked in [section 2 of the report](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md#2-the-original-vision-and-how-it-changed). |
 
 ## Research question and evidence
 
@@ -25,11 +72,12 @@ conversation survives an empty-context reset.
 
 | Proposed measurement | Current status |
 |---|---|
-| Repeatable user region, single-vector and cluster signatures | Hypotheses; no real-user confirmation. |
-| User-specific trajectory shapes across independent sessions | Untested as an identity endpoint in the completed Light study. |
-| User-specific attractor with return after perturbation | Untested; a cluster or long-lived loop alone does not establish an attractor. |
-| Cross-model correspondence and controlled reactivation | Future work; representation spaces require explicit alignment and causal intervention. |
-| Cooperation/affinity correlated with a signature | Separate exploratory hypothesis, not a claim about a model's feelings. |
+| Repeatable user region, single-vector and cluster signatures | Untested with real users. With played characters: no signal separable from context length at the pre-specified probe, inconclusive elsewhere. |
+| User-specific trajectory shapes across independent sessions | Untested with real users. With played characters, neither the order of the rounds nor the shape of the point cloud gave a stable advantage (exploratory). |
+| User-specific attractor with return after perturbation | Untested. The return experiment stopped for technical reasons, and an instrument check showed that the method has to be rebuilt first. A cluster or long-lived loop alone does not establish an attractor. |
+| Cross-model correspondence and controlled reactivation | Untested; representation spaces require explicit alignment and causal intervention. |
+| Distinctive structure from exceptional, long, creative or intellectually demanding exchanges | Untested. Part of the original motivation behind LEM, kept as an open hypothesis. |
+| Cooperation/affinity correlated with a signature | Untested; a separate hypothesis, not a claim about a model's feelings. |
 
 Two **synthetic pipeline checks** appear in LEM I:
 
@@ -49,7 +97,10 @@ text, the same 18 profiles appeared in all phases, and nearly every answer hit a
 reconstruction of the dialogues or activation arrays. The protocol and aggregate
 evidence remain in [Draft PR #2](https://github.com/LAKITALKS/LEM/pull/2).
 
-A further private study (a role-swap design with Ministral-3-14B) was completed in November 2026; its result is under review and not yet published here. Other runs in private planning are technical calibrations or instrument checks.
+The later character studies used Ministral-3-14B and characters played by another
+language model. Their methods, results and limits are summarized in the
+[report](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md). Conversations and raw
+data are not public.
 
 ## Files and reproduction
 
@@ -62,6 +113,9 @@ A further private study (a role-swap design with Ministral-3-14B) was completed 
   illustrations, not evidence.
 - [LEM-II-Light research note](research/LEM_II_LIGHT_RESEARCH_NOTE.md) and the
   linked public evidence in Draft PR #2.
+- [Experimental Research Report 2026](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md)
+  and [Evidence Matrix 2026](research/LEM_EVIDENCE_MATRIX_2026.md), including
+  checksums of frozen private study files.
 
 From the repository root, with the documented Python environment:
 
@@ -103,5 +157,16 @@ includes the exact source-status diff and build instructions. That published cor
 or confirmation result. No GitHub release was created; automatic
 GitHub–Zenodo synchronization remains disabled.
 
-Code: MIT (see LICENSE). Texts, figures and the paper: CC BY 4.0. For research questions and collaboration, use
-[GitHub Issues](https://github.com/LAKITALKS/LEM/issues).
+Code: MIT (see LICENSE). Texts, figures and the paper: CC BY 4.0.
+
+## Feedback and review
+
+Constructive criticism is welcome: errors, counterexamples, missing literature or a
+better way to test one of the open claims. Please use
+[GitHub Issues](https://github.com/LAKITALKS/LEM/issues). Answers may take a while
+during the pause.
+
+The review in December 2027 asks whether something has changed that would alter an
+entry in the [evidence matrix](research/LEM_EVIDENCE_MATRIX_2026.md). It is not an
+automatic restart. The conditions for new experiments are listed in
+[section 15 of the report](research/LEM_EXPERIMENTAL_RESEARCH_REPORT_2026.md#15-conditions-for-resuming).
